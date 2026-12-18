@@ -1,0 +1,25 @@
+name: Build Windows VST3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target StSample_VST3
+        
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: ST-Sample-Windows-VST3
+          path: build/**/*.vst3
+          if-no-files-found: warn
